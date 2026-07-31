@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Confidential or bulky diligence materials
+data-room/
+research/private/
+research/**/raw/
+research/**/confidential/
+
+# Local outputs and caches
+artifacts/
+*.tmp
+__pycache__/
+*.pyc
+

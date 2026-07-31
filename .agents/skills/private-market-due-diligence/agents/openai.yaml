@@ -1,0 +1,4 @@
+interface:
+  display_name: "一级市场投资尽调"
+  short_description: "为一级市场项目执行分阶段尽调、风险识别、情景估值与投委会备忘录"
+  default_prompt: "Use $private-market-due-diligence to structure and execute diligence for this private-market opportunity."

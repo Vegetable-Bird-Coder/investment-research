@@ -1,0 +1,4 @@
+interface:
+  display_name: "A股公司研究"
+  short_description: "基于交易所与公司一手披露开展A股基本面研究、估值与论点跟踪"
+  default_prompt: "Use $a-share-company-research to research this A-share company from primary disclosures and track the thesis."

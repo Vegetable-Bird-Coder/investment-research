@@ -1,0 +1,104 @@
+schema_version: 1
+reviewed_at: "2026-07-31"
+policy:
+  install_scope: project
+  discovery_path: ".agents/skills"
+  update_mode: pinned-commit-only
+  default_permissions:
+    network: read-only-when-needed
+    credentials: deny-unless-explicitly-authorized
+    external_actions: deny
+    trading: deny
+
+skills:
+  - name: investment-research-core
+    source: project
+    version: "0.1.0"
+    status: active
+    role: mandatory-evidence-governance
+
+  - name: private-market-due-diligence
+    source: project
+    version: "0.1.0"
+    status: active
+    role: primary-private-market-workflow
+
+  - name: a-share-company-research
+    source: project
+    version: "0.1.0"
+    status: active
+    role: primary-a-share-workflow
+
+  - name: dd-checklist
+    source: "https://github.com/anthropics/financial-services"
+    path: "plugins/vertical-plugins/private-equity/skills/dd-checklist"
+    commit: "eb0c1ea962d4c6cee07f4920e36b1aa7a025d320"
+    license: Apache-2.0
+    status: active-guarded
+    role: diligence-project-management
+    guardrails:
+      - "Tailor scope to venture, growth, or buyout; do not assume a control acquisition."
+      - "A checklist is not evidence that an item has been verified."
+
+  - name: ic-memo
+    source: "https://github.com/anthropics/financial-services"
+    path: "plugins/vertical-plugins/private-equity/skills/ic-memo"
+    commit: "eb0c1ea962d4c6cee07f4920e36b1aa7a025d320"
+    license: Apache-2.0
+    status: active-guarded
+    role: investment-committee-structure
+    guardrails:
+      - "Use only after separating evidence, inference, assumptions, and unknowns."
+      - "Human review is mandatory; no transaction approval or execution."
+
+  - name: unit-economics
+    source: "https://github.com/anthropics/financial-services"
+    path: "plugins/vertical-plugins/private-equity/skills/unit-economics"
+    commit: "eb0c1ea962d4c6cee07f4920e36b1aa7a025d320"
+    license: Apache-2.0
+    status: active-guarded
+    role: recurring-revenue-analysis
+    guardrails:
+      - "Published benchmark thresholds are context, not automatic pass/fail rules."
+      - "State metric definitions and calculate from raw cohorts when available."
+
+  - name: thesis-tracker
+    source: "https://github.com/anthropics/financial-services"
+    path: "plugins/vertical-plugins/equity-research/skills/thesis-tracker"
+    commit: "eb0c1ea962d4c6cee07f4920e36b1aa7a025d320"
+    license: Apache-2.0
+    status: active-guarded
+    role: public-equity-thesis-history
+    guardrails:
+      - "Never execute or autonomously recommend increase, trim, exit, or stop-loss actions."
+      - "Convert action fields into user-reviewed decision signals."
+
+  - name: database-lookup
+    source: "https://github.com/K-Dense-AI/scientific-agent-skills"
+    path: "skills/database-lookup"
+    commit: "ab2f84ab10597c59fac186ecda6d5edd5dcc8b92"
+    upstream_version: "1.3"
+    license: MIT
+    status: active-guarded
+    role: reproducible-official-database-retrieval
+    guardrails:
+      - "Use only the narrow database references needed for the investment question."
+      - "Do not inspect environment variables or .env unless the user explicitly authorizes a named credential."
+      - "Prefer regulatory and official statistical sources; aggregators never replace primary filings."
+
+deferred:
+  - name: agent-reach
+    reason: "Broad collection capability is not investment-specific and may expand account, cookie, or platform permissions."
+  - name: edgartools-core
+    reason: "High-quality US filing candidate, but unnecessary until a US public-company workflow is requested."
+  - name: a-stock-data
+    reason: "Useful collection ideas, but the upstream skill mixes data access with unsupported valuation heuristics and broad local writes."
+  - name: longbridge-market-data
+    reason: "Vendor bias and proximity to account/trading capabilities exceed the current read-only scope."
+
+disabled:
+  - name: china-stock-analysis
+    original_scope: user-global
+    disabled_location: "~/.agents/skills-disabled/china-stock-analysis"
+    recovery: "Move the directory back to ~/.agents/skills/china-stock-analysis only after a fresh audit."
+    reason: "Removed upstream; current AKShare APIs and financial layouts are incompatible, filters fail open, and valuation can silently return misleading results."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "投资研究证据治理"
+  short_description: "建立可追溯的投资证据账本，区分事实、推断、假设与未知项"
+  default_prompt: "Use $investment-research-core to turn this investment question into source-backed evidence and a decision-ready analysis."
